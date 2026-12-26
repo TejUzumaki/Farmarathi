@@ -1,6 +1,6 @@
-const C='shet-v1',THREE='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const C='shet-v2',THREE='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-const EXTRA=[THREE,'https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap'];
+const EXTRA=[THREE,'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js','https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js','sample-pack.glb','red-farm-tractor-low-poly.glb','https://fonts.googleapis.com/css2?family=Kalam:wght@700&display=swap'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(async c=>{await c.addAll(FILES);await Promise.allSettled(EXTRA.map(u=>c.add(u)));await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
